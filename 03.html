@@ -1,0 +1,655 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codex 工具介绍</title><style>*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:#fbfaf6;color:#202c31;font:17px/1.92 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#9e4522}header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:.75rem 5vw;background:#fbfaf6f5;border-bottom:1px solid #dddcd3;font-size:14px}header a{text-decoration:none;font-weight:650}header b{font-size:12px;letter-spacing:.12em}main{width:min(92vw,1110px);margin:3rem auto 7rem}.layout{display:grid;grid-template-columns:240px minmax(0,755px);gap:6%;justify-content:center}aside{align-self:start;position:sticky;top:5rem;max-height:85vh;overflow:auto;font-size:14px}aside a{display:block;text-decoration:none;padding:.55rem .5rem;border-bottom:1px solid #e2e2da;line-height:1.6}aside h4,.tag{font:600 12px/1.65 ui-monospace,monospace;letter-spacing:.14em}article{min-width:0}.cover{position:relative;overflow:hidden;background:var(--ink);color:#fff8e9;border-radius:4px;padding:2.4rem 2.5rem;margin-bottom:2rem}.cover:after{content:"";display:block;border:2px solid currentColor;border-radius:50%;width:280px;height:280px;position:absolute;right:-140px;top:-155px;opacity:.17;box-shadow:0 0 0 18px var(--ink),0 0 0 19px currentColor,0 0 0 40px var(--ink),0 0 0 41px currentColor}.cover h1{font:700 clamp(2rem,4vw,2.8rem)/1.3 "Songti SC",serif;margin:2.8rem 0 .65rem}.cover p{margin:.5rem 0}.cover footer{margin-top:2.8rem;border-top:1px solid #ffffff5e;padding-top:.8rem;font-size:13px;letter-spacing:.06em}h2,h3{line-height:1.5;color:var(--ink);text-wrap:balance}h2{font:700 1.6em/1.5 "Songti SC",serif;margin:3.8rem 0 1.3rem;padding-top:1.25rem;border-top:2px solid var(--ink)}h3{font-size:1.14em;margin:2.1rem 0 1rem}p,li{text-align:justify}li{margin:.4rem 0}ul,ol{padding-left:1.45rem}code{background:#edece5;font: .91em/1.5 ui-monospace,monospace;padding:.12em .23em;border-radius:3px}pre{background:#192c32;color:#f3f2db;border-radius:5px;padding:1.2rem;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}blockquote{margin:1.5rem 0;padding:.1rem 1.4rem;border-left:3px solid var(--ink);background:#f0efe7;font-size:.97em}table{width:100%;border-collapse:collapse;margin:1.6rem 0;line-height:1.65;font-size:.89em}td,th{text-align:left;padding:.75rem .6rem;border-bottom:1px solid #d6d8d3;vertical-align:top}th{background:var(--ink);color:white;font-weight:500}td:first-child{min-width:3.6em}td:nth-child(2){max-width:15rem}tr:nth-child(even){background:#f3f2eb}button,input{font:inherit}button{cursor:pointer}button,.badge{color:var(--ink);background:transparent;border:1px solid currentColor;padding:.35em .8em;border-radius:4px}.watch{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin:1.7rem 0;font-size:14px}.watch a{text-decoration:none;border:1px solid #ccd1c8;border-radius:4px;padding:.1em .55em}.watch a:hover{background:#eeeae2}.clip{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:start;gap:1em;font-size:14px;padding:1rem 0;border-bottom:1px solid #dddfd7;line-height:1.6}.clip b{color:var(--ink)}.clip a{display:block}.clip small{color:#5e6867}.clip span{display:block;margin-top:.25rem}input{width:100%;padding:.55em .9em;border:1px solid #a9b3aa;background:white;border-radius:4px}dialog{background:#162228;color:white;width:min(920px,95vw);border:none;border-radius:.5em;padding:1rem}dialog::backdrop{background:#0d191ddd}dialog button{color:white;float:right}dialog p{margin:0 0 1em;font-size:15px}video{width:100%;max-height:72vh;background:black}.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:2rem 0}.shelf .cover{padding:1.6rem;display:flex;flex-direction:column;min-height:320px;margin:0 0 .9rem}.shelf .cover h1{font-size:1.8rem}.shelf .cover p{font-size:15px}.shelf .cover footer{margin-top:auto}.shelf a{display:inline-block;margin-right:1em}.shelf .book{display:block;text-decoration:none;margin:0 0 .5rem}.shelf .book:hover{transform:translateY(-3px)}.lead{max-width:38em}#meter{position:absolute;bottom:-1px;left:0;height:3px;background:var(--ink)}
+@media(max-width:900px){.layout,.shelf{display:block}aside{position:static;max-height:none;margin-bottom:2rem}aside a{display:inline-block;margin-right:.4rem}main{margin-top:1rem}.shelf section{margin-bottom:2.5em}.shelf .cover{min-height:250px}.cover{padding:1.35rem}body{font-size:16px}header b{display:none}th,td{padding:.6em .36em}table{font-size:13px;table-layout:fixed}tr>:first-child{width:20%}.clip{gap:.5em;grid-template-columns:3rem 1fr auto}}
+@media print{header,aside,dialog,input,.watch{display:none}main,.layout{display:block;width:100%;margin:0}.cover,th{color:#222}h2{break-before:page}pre,blockquote,tr,.clip{break-inside:avoid}body{font-size:11pt}pre{color:black}.shelf{display:block}}
+@media(max-width:900px){aside{max-height:11em;overflow:auto}aside a{font-size:13px}}.clip a{overflow-wrap:anywhere}</style></head>
+<body style="--ink:#253e62"><header><a href="index.html">← 三册书架</a><b>Codex 工具介绍</b><a href="#clips">视频 95</a><a href="03.epub" download>下载 EPUB</a><div id="meter"></div></header><main class="layout" id="top"><aside><h4>本册目录</h4><a href="#c1">第一章　定位一段对话</a><a href="#c2">第二章　工作区到底在哪里</a><a href="#c3">第三章　正在运行，还是正在等你</a><a href="#c4">第四章　给侧栏排班，给晨报定时</a><a href="#c5">第五章　把桌面动作翻译成终端任务</a><a href="#c6">第六章　同事能用，我这台为什么不行</a><a href="#c7">第七章　区分客户端、服务和远程连接</a><a href="#c8">第八章　升级前后，怎样保住旧会话</a><a href="#c9">第九章　把云端补丁带回正确的仓库</a><a href="#c10">结课练习　用六句话还原一次工作</a><a href="#clips">抖音原片索引与搜索</a></aside><article><div class="cover" style="--ink:#253e62"><div class="tag">AI 编程实践　 /　VOL. 03</div><h1>Codex 工具介绍</h1><p>从找一条消息到验收一份补丁</p><footer>卷 03　 /　95 集　 /　70 分钟</footer></div><p>视频来源为抖音作者「有一个全栈的梦」的<a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/collection/7714932214579857450/1">《Codex 工具介绍》</a>。本书依据各集简介和演示画面重新编写，补充案例、练习和核对方法。片中编号与数据用于教学。</p><p>同事发来一句「把昨天那份接回来」。先别急着找恢复按钮。昨天的东西可能是一段对话、一份未提交的文件、一项仍在执行的任务，也可能只是一个被挪走的侧栏入口。说清丢的是什么，才知道该查哪里。</p>
+<p>本册以九十五集为索引。前半部分的英文下划线名称是演示中桌面助手使用的工具标识，适合用来理解动作和查找片段。使用时可直接用中文说明意图。后半部分以 <code>codex</code> 开头的才是终端写法。桌面功能随客户端及会话环境而异，演示里出现的入口未必在你的设备上开放。</p>
+<p><strong>先查版本</strong>　命令行部分参照本机 Codex CLI 0.180.0 的帮助。用 <code>codex --help</code> 看总表，再用子命令的 <code>--help</code> 看参数。示例里的中文编号、路径和功能名要换成实际值。涉及删除、迁移、服务管理的条目用来理解操作范围，普通阅读练习只查帮助即可。</p><section id="c1"><h2>第一章　定位一段对话</h2>
+<h3>从标题找到发言人</h3>
+<p>把恢复历史想成翻会议记录。目录能告诉你哪天开过会，正文才能告诉你谁提议了什么。试着让助手「列出昨天网站项目里和按钮有关的会话，先不要展开」。选中合适的候选，再要求取回相关轮次。若只读到了最近几轮，明确说明想查的是哪一天、哪句话。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>桌面工具</th>
+<th>结果怎样使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02</td>
+<td><code>list_threads</code></td>
+<td>比较标题、时间和项目，保留候选编号。标题相似时先列出两条。</td>
+</tr>
+<tr>
+<td>01</td>
+<td><code>read_thread</code></td>
+<td>指定会话并要求包含消息。按提问、建议、确认三列摘记，避免把助手意见当成决定。</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>list_archived_threads</code></td>
+<td>活跃列表中缺了旧讨论时查看归档项目，先记下身份再恢复。</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>navigate_to_codex_page</code></td>
+<td>打开已确定的会话。检查页面标题与最后一轮，防止跳到重名页面。</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>read_thread_terminal</code></td>
+<td>构建停住时取最近一段终端记录，把首个错误和最终退出状态分开看。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>诊断题</strong>　上次助手说「我会测试」，现在能写「测试通过」吗？还缺一段实际执行记录。先查会话中有没有结果附件，再对照本次运行的终端末尾。日志里出现了测试命令也只代表曾经启动，仍要核对通过数和失败数。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714968632488512783" title="列出会话 · list_threads · 01:40">▶ 02</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714932392019889450" title="读取会话 · read_thread · 01:47">▶ 01</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284839162858803" title="已归档会话 · list_archived_threads · 00:42">▶ 10</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716410720056888585" title="打开会话页面 · navigate_to_codex_page · 00:40">▶ 21</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760108491246882" title="读取会话终端 · read_thread_terminal · 00:44">▶ 13</a></div>
+
+<h3>记录会话的生命周期</h3>
+<p>一条临时讨论变成正式验收任务时，给它明确标题，移到正确项目。原讨论里要保留设计依据时再分叉。不同操作留下的痕迹各不相同。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>桌面工具</th>
+<th>操作后应看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td><code>create_thread</code></td>
+<td>为上线检查另开会话，返回新的编号。第一句写清范围、输出和停止条件。</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>set_thread_title</code></td>
+<td>标题改为「首页验收 · 手机端」，原编号和消息保持不变。</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>fork_thread</code></td>
+<td>从指定历史位置分出新讨论。把新旧编号并列记下，分别追问两种布局。</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>set_thread_read_state</code></td>
+<td>标为未读后出现提醒。想让别人接手，还要另写待办和责任人。</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>set_thread_archived</code></td>
+<td>收起或恢复这一条会话。用归档清单核对去向。</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>delete_thread</code></td>
+<td>只针对明确选定、确定可以丢弃的演练记录。保留历史时优先归档。</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>share_thread</code></td>
+<td>为适合共享的内容生成链接。先审查可见范围、参与者和附件，确认是否需要更新快照。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>小练习</strong>　把「首页」改名为「首页·图下布局」，分出「首页·图内布局」，再标记后者未读。应有两个不同编号，原讨论仍然可以打开。若两边都指向一份文件，第二章的路径检查必须先做。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411272815807795" title="新建会话 · create_thread · 00:43">▶ 22</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159623689997609" title="修改标题 · set_thread_title · 00:41">▶ 16</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159679251959055" title="分叉会话 · fork_thread · 00:43">▶ 17</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159930977242403" title="已读或未读 · set_thread_read_state · 00:41">▶ 19</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716160053912390955" title="归档或恢复 · set_thread_archived · 00:45">▶ 20</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159814589566249" title="删除会话 · delete_thread · 00:40">▶ 18</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411484376435987" title="生成分享链接 · share_thread · 00:39">▶ 24</a></div></section><section id="c2"><h2>第二章　工作区到底在哪里</h2>
+<h3>区分登记、文件和关联</h3>
+<p>项目列表记录你经常打开的目录，工作树提供一套具体的工作文件，会话附件描述当前讨论关联了什么。一个目录可以已经存在，却没有出现在当前会话。反过来，列表里有旧路径，也无法保证那里的文件仍然完整。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>桌面工具</th>
+<th>核对动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td><code>list_projects</code></td>
+<td>对比两个都叫「首页」的项目时，以完整路径和项目编号判别。</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>move_thread_to_project</code></td>
+<td>把错放的讨论移到指定项目。随后查新归属，别据此推断磁盘文件也移动了。</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>create_worktree</code></td>
+<td>从正确仓库和起点申请独立工作目录。记录创建任务返回的标识。</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>get_worktree_creation_status</code></td>
+<td>查询创建卡在哪一步。失败时保留报错，确认目录是否已部分生成。</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>attach_worktree</code></td>
+<td>已有合适目录时，把它接到当前会话，再核对真实路径。</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>list_attachments</code></td>
+<td>读取已经登记的关联内容，排除仍指向旧版的情况。</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>create_attachment</code></td>
+<td>将已有工作区登记为附件。登记前确认类型、路径和重复项。</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>remove_attachment</code></td>
+<td>移除指定关联，重新列出确认消失。清理磁盘空间需另查文件状态。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>失败后的顺序</strong>　先看创建结果，再确认目录存在，最后查看会话关联。如果失败发生在登记阶段，先验证目录中的分支和文件，再尝试关联。若创建根本没到写文件阶段，就没有现成工作树可挂接。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760202133310735" title="项目列表 · list_projects · 00:43">▶ 14</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411562394651923" title="移动到项目 · move_thread_to_project · 00:44">▶ 25</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776422471191823" title="创建工作区 · create_worktree · 00:44">▶ 29</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284788533480754" title="工作区创建进度 · get_worktree_creation_status · 00:43">▶ 09</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131508510772516" title="挂接工作区 · attach_worktree · 00:42">▶ 33</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715759781071408384" title="当前附件 · list_attachments · 00:43">▶ 11</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717133795945631014" title="添加附件 · create_attachment · 00:40">▶ 34</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717134349358877967" title="移除附件 · remove_attachment · 00:39">▶ 35</a></div>
+
+<h3>收好一次未完成的试验</h3>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>桌面工具</th>
+<th>留下什么证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td><code>archive_worktree</code></td>
+<td>演示用可恢复快照保存试验。先检查未提交文件和重要的未跟踪素材，保留必要备份。</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>restore_worktree</code></td>
+<td>按快照恢复，重新确认位置与关键改动。用文件内容和差异检验恢复效果。</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>open_in_codex</code></td>
+<td>打开指定文件，例如工作树里的排版说明。确认编辑器路径与刚恢复的位置一致。</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>load_workspace_dependencies</code></td>
+<td>要做表格时先查配套运行时及库路径，再用最小样例验证能否读取和写出。</td>
+</tr>
+</tbody>
+</table>
+<p>假设两周后要找回一份未提交的动效试验，恢复后第一步先读说明和差异。若只看见标题却找不到动画文件，查的是会话历史，或者恢复到了另一个工作目录。把原文件名、快照标识和预览位置记在同一处，会省去第二次搜索。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131038996139304" title="归档工作区 · archive_worktree · 00:41">▶ 31</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131118125813032" title="恢复工作区 · restore_worktree · 00:40">▶ 32</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776517279305010" title="在桌面打开文件 · open_in_codex · 00:40">▶ 30</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284750323223844" title="工作区依赖路径 · load_workspace_dependencies · 00:46">▶ 08</a></div></section><section id="c3"><h2>第三章　正在运行，还是正在等你</h2>
+<h3>把交接和验收分开</h3>
+<p>请助手「把首页移动端验收交给独立工作区，保留原会话。回报交接编号、目标会话和实际目录」。有了这三项，接下来每次查询都知道该带哪个编号。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>工具</th>
+<th>适合回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td><code>handoff_thread</code></td>
+<td>要把哪一条会话交到哪个目的地？先记录原编号和目标。</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>get_handoff_status</code></td>
+<td>这次交接成功了吗？若失败，先读交接错误，再考虑重试。</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>wait_threads</code></td>
+<td>哪条会话已经结束？一次取回多个状态，等待间隔按实际需要决定。</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>send_message_to_thread</code></td>
+<td>给正确的验收会话追加 320 像素要求。随后查它是否真正执行。</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>update_running_summary</code></td>
+<td>把当前活动概括为「正在测手机宽度」。进度文字只用于导航，结论另附证据。</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>list_cloud_environments</code></td>
+<td>云端有哪些可供选择的环境？核对仓库、环境标识和所需依赖。</td>
+</tr>
+</tbody>
+</table>
+<p>例如，交接任务显示完成，验收会话仍在运行，终端最后一行停在「等待输入输出路径」。此刻应该回答路径问题。若重复发起交接，反而可能产生两份修改。拿到结束状态后，再找最后一次运行对应的报告。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760398565117203" title="交接会话 · handoff_thread · 00:44">▶ 15</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714969980831419657" title="交接进度 · get_handoff_status · 00:42">▶ 04</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714970181277158699" title="会话快照 · wait_threads · 00:44">▶ 05</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776245798653227" title="给会话发消息 · send_message_to_thread · 00:45">▶ 27</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411385374051619" title="更新进行中摘要 · update_running_summary · 00:43">▶ 23</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714969512961002793" title="云端环境 · list_cloud_environments · 00:44">▶ 03</a></div>
+
+<h3>桌面版的四件小事</h3>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>工具</th>
+<th>容易误读的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td><code>check_app_update</code></td>
+<td>查询桌面客户端的更新状态。命令行版本另查。</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>get_usage_limits</code></td>
+<td>剩余额度需要和统计窗口、恢复时间一起读，记录时注明时区。</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>capture_screen_context</code></td>
+<td>在支持的语音情境里检查当前屏幕。先让目标提示可见，移开无关私人窗口。</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>end_realtime_voice_call</code></td>
+<td>结束当前语音通话。已经另行提交的后台任务仍要各自检查。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>换班口述模板</strong>　「只核对桌面端有无更新、当前额度何时恢复、明早汇总是否启用。读完三项就结束通话，保持设置不变。」时间敏感的结论在交班时重新确认。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715283736400547106" title="客户端更新 · check_app_update · 00:42">▶ 06</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760003281341738" title="用量额度 · get_usage_limits · 00:43">▶ 12</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284267873455369" title="屏幕上下文 · capture_screen_context · 00:45">▶ 07</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776144938290466" title="结束语音 · end_realtime_voice_call · 00:39">▶ 26</a></div></section><section id="c4"><h2>第四章　给侧栏排班，给晨报定时</h2>
+<h3>先判断是哪一层乱了</h3>
+<p>侧栏里常见三种顺序。组与组之间决定先看到哪一类工作，项目顺序决定先进入哪个目录，组内会话顺序决定点开哪条讨论。假设希望「本周上线」在「以后再看」前面，组内先看回归测试，再看文案，先调分组再调会话。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>工具</th>
+<th>一次只变一个条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td><code>update_sidebar_preferences</code></td>
+<td>查看并调整整体排序与分组偏好，防止最近活动不断覆盖手动顺序。</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>create_sidebar_section</code></td>
+<td>新建「本周上线」，留下分组编号。</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>move_project_to_sidebar_section</code></td>
+<td>把整个网站项目移入分组，核对其他项目仍在原位。</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>move_thread_to_sidebar_section</code></td>
+<td>只移动单条验收会话，或按客户端支持的方式置顶。</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>rename_sidebar_section</code></td>
+<td>临时组长期沿用时改名，保持现有成员。</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>reorder_sidebar_sections</code></td>
+<td>指定分组之间的先后，检查遗漏的组。</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>reorder_section</code></td>
+<td>同组内把回归测试排到文案前面，检查两条会话的身份。</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>reorder_sidebar_projects</code></td>
+<td>调整项目顺序，例如网站先于移动客户端。</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>delete_sidebar_section</code></td>
+<td>撤掉临时分组前，记下成员后续入口，查看客户端的影响提示。</td>
+</tr>
+</tbody>
+</table>
+<p>这些名称按视频画面记录。当前客户端如果只提供手动排序，在侧栏做同一件事即可。操作之后收起分组、重新展开，试着不靠搜索找到第一项检查。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591518143401250" title="侧栏排序和分组 · update_sidebar_preferences · 00:47">▶ 36</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591914568092966" title="新建侧栏分组 · create_sidebar_section · 00:42">▶ 38</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717592119673752886" title="移动项目分组 · move_project_to_sidebar_section · 00:44">▶ 39</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776327243795727" title="置顶或移动分组 · move_thread_to_sidebar_section · 00:40">▶ 28</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717592313748327695" title="重命名侧栏分组 · rename_sidebar_section · 00:38">▶ 40</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956139664575787" title="重排侧栏分组 · reorder_sidebar_sections · 00:42">▶ 41</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956392040008998" title="重排分组内会话 · reorder_section · 00:43">▶ 42</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956612102688042" title="重排项目 · reorder_sidebar_projects · 00:46">▶ 43</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591741116779826" title="删除侧栏分组 · delete_sidebar_section · 00:40">▶ 37</a></div>
+
+<h3>从计划到可读的交付物</h3>
+<p>第 44 集的 <code>automation_update</code> 既涉及查看计划，也涉及登记或变更。用户问「几点跑」时，先找到已有任务，读启用状态、时间、时区和执行位置。用户要改到九点半时，按同一个任务编号更新，再核对只保留一份计划。第二天还要看实际输出。</p>
+<p>第 45 集的 <code>create_latex_project</code> 建立排版项目。先打开主文件，写一行容易手算的公式。第 46 集的 <code>compile_latex_document</code> 把它编译为可查看的文档。失败时读第一个错误及所在行，成功时检查 PDF 的时间和内容，防止旧预览仍停在屏幕上。</p>
+<p><strong>练习</strong>　晨报里总计 60 位，剩 12 位。请写出两个交叉检查。可以用已占 48 加余位 12 等于总位 60，再用 48 除以 60 得到 80%。只有两项都正确，才把结果写进正文。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956821394263346" title="查看或登记自动化 · 00:44">▶ 44</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717957022175464755" title="新建 LaTeX 项目 · 00:46">▶ 45</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718341997295193378" title="编译 LaTeX · 00:45">▶ 46</a></div></section><section id="c5"><h2>第五章　把桌面动作翻译成终端任务</h2>
+<h3>需要追问时开对话，只求一份结果时执行一次</h3>
+<p>先在练习目录运行 <code>pwd</code>。第 47 集用 <code>codex</code> 进入交互界面，你可以要求列出首页入口，再追问路由依据。第 48 集的 <code>codex exec</code> 把一次任务完整说清，便于保存标准输出。想把写入限制落实到执行环境，先查本机帮助中的沙箱选项。</p>
+<pre><code class="language-sh">codex exec --sandbox read-only &quot;概括当前目录的首页结构，给出入口文件和判断依据。&quot;
+</code></pre>
+<p>阅读答案时抽查一个文件路径。目录中若同时有源码和打包结果，要求解释哪个才是平时应编辑的文件。接下来决定要续聊、分叉，还是把问题排到一条正在运行的会话之后。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>终端写法</th>
+<th>选择理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>49</td>
+<td><code>codex resume</code></td>
+<td>选择已有交互会话，沿用原来的问题继续。</td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>codex fork</code></td>
+<td>保留此前上下文，另开讨论。原始分支和新分支各记一个编号。</td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>codex agents</code></td>
+<td>并行跟进多项工作时浏览和切换会话。</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>codex queue --thread "编号" --message "补测小屏"</code></td>
+<td>指定收件会话和补充内容。加 <code>--resume</code> 会尝试恢复运行，恢复失败时仍可能已入队。</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>codex archive "编号"</code></td>
+<td>先收起暂时不用的记录，保留后续恢复路径。</td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>codex unarchive "编号"</code></td>
+<td>恢复已经归档的会话，再从列表核验。</td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>codex delete --help</code></td>
+<td>查清永久删除的参数和作用范围。只想整理列表就选归档。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>排错题</strong>　排队命令返回成功，也出现了恢复警告。此时先查看目标队列和会话状态，确认是否已有一条待处理消息，再决定要不要恢复会话。直接重发可能让同一个检查跑两次。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342159086259490" title="交互界面 · 00:45">▶ 47</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342393543658787" title="非交互执行 · 00:43">▶ 48</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342602751331627" title="继续会话 · 00:42">▶ 49</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797292941217051" title="分叉会话 · 00:48">▶ 51</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718798004903267635" title="会话中心 · 00:42">▶ 55</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342793650851113" title="给会话排队 · 00:44">▶ 50</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797526077361435" title="归档会话 · 00:38">▶ 52</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797660039286016" title="恢复归档 · 00:43">▶ 53</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797886498098482" title="删除会话 · 00:45">▶ 54</a></div>
+
+<h3>提交前只检查本轮的差异</h3>
+<p>第 57 集的 <code>codex review --uncommitted</code> 针对尚未提交的改动。运行前后都查一次 <code>git status --short</code>。报告若指出 <code>home.css</code> 在窄屏上可能越界，请把描述转成一条能失败的测试，例如「在 320 像素视口，按钮右边界不得超过容器右边界」。</p>
+<p>审查意见应至少能指向一个位置、一种输入和一个可观察后果。若只能看到「布局可能有问题」，补充当前提交、最小样例和实际测量值。已经提交的变更要另查 <code>codex review --help</code> 选择范围。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173761647398154" title="代码审查 · 00:47">▶ 57</a></div></section><section id="c6"><h2>第六章　同事能用，我这台为什么不行</h2>
+<h3>先做一次只读对照</h3>
+<pre><code class="language-sh">codex --version
+codex doctor
+codex features list
+</code></pre>
+<p>第 58 集从安装、配置和账号环境里找异常。第 59 集进一步把目标功能的准确名称、阶段、有效状态写在一行。若你和同事的版本都不同，暂时不能把差异归因于开关。若本机列表根本没有该条目，先核对版本与渠道。</p>
+<p>第 60、61 集演示 <code>codex features enable "功能名"</code> 与 <code>codex features disable "功能名"</code>。两者都会改配置。先记下原来的有效值和配置来源，得到改动授权后再试。试验结束恢复原设置。一个原本沿用默认值的项目，如果手动写入了显式关闭，将来默认值变化时行为可能不同，恢复时也要考虑这一点。</p>
+<p><strong>建议的实验记录</strong>　目标名称 <strong><em>_，功能阶段 </em></strong><em>，原始来源 <strong><em>_，原值 </em></strong></em>，试用期间输出 <strong><em>_，恢复后检查 </em></strong>_。只试一个开关，才有机会解释差异。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173946880314662" title="诊断安装 · 00:43">▶ 58</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719174082821967104" title="功能开关列表 · 00:45">▶ 59</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719174303811456299" title="打开功能开关 · 00:45">▶ 60</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719525929764146441" title="关闭功能开关 · 00:40">▶ 61</a></div>
+
+<h3>比较输入，别只比较答案</h3>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>命令</th>
+<th>读结果时的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62</td>
+<td><code>codex debug models</code></td>
+<td>读取模型目录。目录里有一个名字，还需要确认当前账号可选且本轮确实使用。</td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>codex debug app-server --help</code></td>
+<td>先查当前安装版有哪些应用服务调试动作，避免照抄另一个版本的参数。</td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>codex debug prompt-input "只概括按钮变化"</code></td>
+<td>查看示例请求在本机形成的输入列表。用无敏感内容的练习目录，别分享整份上下文。</td>
+</tr>
+<tr>
+<td>65</td>
+<td><code>codex sandbox -- ls</code></td>
+<td>在本机支持的规则下运行目录列举。检查实际工作路径，不能凭一次成功推断其他操作都有权限。</td>
+</tr>
+<tr>
+<td>66</td>
+<td><code>codex sandbox uninstall --help</code></td>
+<td>这项指向旧 Windows 沙箱的机器级账户与网络规则。普通 macOS 环境排查跳过清理。</td>
+</tr>
+<tr>
+<td>67</td>
+<td><code>codex app .</code></td>
+<td>核实当前目录后交给桌面端打开，检查窗口中的实际项目路径。</td>
+</tr>
+</tbody>
+</table>
+<p>做一次小实验。先问「首页改了什么」，再问「只列预订按钮的变化」。把两个提示词中限定范围的词圈出来。前者多提到菜单，很可能是任务范围的差别。只有范围、代码版本和上下文都一致时，比较模型选择才有意义。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719527365390519590" title="模型目录原文 · 00:43">▶ 62</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719527812348005642" title="调试应用服务 · 00:41">▶ 63</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719528070700436746" title="提示词输入 · 00:49">▶ 64</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719528279186623782" title="沙箱中运行 · 00:40">▶ 65</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719837626630507814" title="卸载旧沙箱 · 00:48">▶ 66</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838181943872809" title="打开桌面 · 00:45">▶ 67</a></div></section><section id="c7"><h2>第七章　区分客户端、服务和远程连接</h2>
+<p>写业务页面的读者可以直接去第九章。只有需要维护本机应用服务或开发自己的客户端时，才需要这一章。服务相关命令在本机帮助中列为实验性功能。以下条目按作用整理，不要从上到下依次运行。</p>
+<h3>本机服务的七个动作</h3>
+<p>以下短语都接在 <code>codex app-server daemon</code> 后。先读 <code>codex app-server daemon --help</code>，核对目标主机和工作是否已经收尾。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>子命令</th>
+<th>应用条件与复核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71</td>
+<td><code>version</code></td>
+<td>读取本地 CLI 与运行中服务的版本。先分别记下来，避免只升级了客户端。</td>
+</tr>
+<tr>
+<td>68</td>
+<td><code>start</code></td>
+<td>托管进程未运行且确有需要时启动。检查原客户端能否恢复正常工作。</td>
+</tr>
+<tr>
+<td>69</td>
+<td><code>stop</code></td>
+<td>维护时停止目标进程。先确认没有同事正在依赖它。</td>
+</tr>
+<tr>
+<td>70</td>
+<td><code>restart</code></td>
+<td>需要重新加载进程时使用。记下重启前后的版本和原故障表现。</td>
+</tr>
+<tr>
+<td>72</td>
+<td><code>bootstrap</code></td>
+<td>为需要长期托管的目标主机安装持久化管理。先评估已有服务管理方式，避免重复。</td>
+</tr>
+<tr>
+<td>73</td>
+<td><code>update</code></td>
+<td>更新守护进程包，可能中断运行工作。选择维护时间，完成后再查实际运行版本。</td>
+</tr>
+<tr>
+<td>74、75</td>
+<td><code>enable-remote-control</code> / <code>disable-remote-control</code></td>
+<td>调整托管服务的远程控制设置。核对当前实例和以后启动时的配置是否都符合预期。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常见误判</strong>　看到 CLI 版本变了便认为服务也升级了。可以用 <code>codex app-server daemon version</code> 再读一次运行信息。若目标机器上没有使用托管服务，先确定客户端到底连向哪里。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286481994108196" title="应用服务版本 · 00:41">▶ 71</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838275728444672" title="启动应用服务 · 00:38">▶ 68</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838368691064090" title="停止应用服务 · 00:41">▶ 69</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838454443478281" title="重启应用服务 · 00:44">▶ 70</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286570753838355" title="安装服务管理 · 00:44">▶ 72</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286662571330859" title="更新应用服务 · 00:47">▶ 73</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286750437952802" title="启用远程控制 · 00:43">▶ 74</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286785582042406" title="关闭远程控制 · 00:40">▶ 75</a></div>
+
+<h3>协议开发只做必要的三件事</h3>
+<p>第 76 集的 <code>codex app-server proxy</code> 在标准输入输出和运行中的应用服务之间传递协议数据。要写客户端时，先约定消息格式。最好把日志和协议输出分开，避免调试文字被当成协议内容。</p>
+<p>第 77、78 集分别帮助 TypeScript 编译器和运行时校验器理解消息。先看帮助，再在练习目录中指定全新的输出路径。</p>
+<pre><code class="language-sh">codex app-server generate-ts --out ./protocol-ts
+codex app-server generate-json-schema --out ./schema
+</code></pre>
+<p>第一份产物用于开发时的类型检查，第二份适合在运行时按模式检查输入。记录生成时所用的 CLI 版本。取一个已知可以通过的无敏感数据样例，再删去一个必填字段，确认校验器能指出相应位置。协议升级时重复这个小实验。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720683938997439782" title="代理应用服务 · 00:45">▶ 76</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684094798974246" title="生成 TypeScript 绑定 · 00:43">▶ 77</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684166378966281" title="生成 JSON Schema · 00:42">▶ 78</a></div>
+
+<h3>临时连接与长期设置分别核对</h3>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>命令入口</th>
+<th>在操作前弄清楚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>79</td>
+<td><code>codex remote-control start</code></td>
+<td>启动支持远程控制的服务。确认是本人获准管理的目标设备，明确协作何时结束。</td>
+</tr>
+<tr>
+<td>81</td>
+<td><code>codex remote-control pair</code></td>
+<td>按需生成短时手动配对码。只在本人可信设备之间使用，不把配对信息放进工单。</td>
+</tr>
+<tr>
+<td>80</td>
+<td><code>codex remote-control stop</code></td>
+<td>停止这轮服务后核对连接已结束。若先前还改了持久配置，单独检查该设置。</td>
+</tr>
+<tr>
+<td>82</td>
+<td><code>codex exec-server --help</code></td>
+<td>查看独立执行服务的监听参数和当前提供的子命令。普通项目阅读无需启动它。</td>
+</tr>
+<tr>
+<td>83</td>
+<td><code>codex exec-server forward --help</code></td>
+<td>识别远端地址、环境编号、已有服务连接地址所对应的三个对象。仅在明确配置的授权环境中登记。</td>
+</tr>
+</tbody>
+</table>
+<p>设备维护单至少写清目标设备、工作目的、开始时间、预计结束时间和原有设置。配对码不属于维护记录。收工时分别确认本次运行和持久配置的状态。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684251099811099" title="启动远程控制 · 00:42">▶ 79</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381583973846323" title="远程配对码 · 00:43">▶ 81</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684324667870527" title="停止远程控制 · 00:40">▶ 80</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381674176548096" title="独立执行服务 · 00:44">▶ 82</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381758612032810" title="转发执行服务 · 00:44">▶ 83</a></div></section><section id="c8"><h2>第八章　升级前后，怎样保住旧会话</h2>
+<h3>把身份、版本和补全分开测</h3>
+<p>第 84 集用 <code>codex login status</code> 判断命令行当前认证状态。若电脑属于多人共用，先弄清哪一位使用者的会话正在运行。第 85 集的 <code>codex logout</code> 退出当前命令行账号。随后重新查状态，其他客户端分别核对。</p>
+<p>第 86 集使用 <code>codex update</code>。先读 <code>codex update --help</code> 并确认安装来源，记下升级前版本，完成后新开终端查 <code>codex --version</code>。如果版本号仍旧，先用 <code>type -a codex</code> 检查是否有多个安装入口。</p>
+<p>第 87 集的 <code>codex completion zsh</code> 输出补全脚本。先确认自己的 shell。若只想试用，可先阅读输出，在经本人确认的 zsh 环境中加载可信安装生成的脚本，输入 <code>codex rev</code> 并按 Tab 检查。补全有效、账号可用、软件已更新是三个独立结论。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381851218087194" title="登录状态 · 00:40">▶ 84</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381932642143524" title="退出登录 · 00:47">▶ 85</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163143069256986" title="更新命令行 · 00:42">▶ 86</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163201265126696" title="补全脚本 · 00:41">▶ 87</a></div>
+
+<h3>两种“迁移”指向不同对象</h3>
+<p>第 88 集的 <code>codex migrate-rollouts</code> 默认检查旧会话迁移候选。先记候选数，挑一条有明确标题和末轮内容的记录做样本。若候选为零，先查当前使用者、安装位置和历史来源。不能单凭零条断言旧会话丢了。</p>
+<p>第 89 集为同一命令加 <code>--apply</code> 才实际迁移。要执行前，关闭会继续写入的工作，确认有可恢复的备份与合理的维护时间。完成后看历史列表，打开样本，核对消息先后和最后一轮。如果样本不对，保留报告并调查，避免反复执行。</p>
+<p>第 90 集的 <code>codex migrate-nfs-db</code> 指向共享文件系统环境中的 SQLite 数据库日志模式。帮助中的 <code>DELETE</code> 是一种日志模式的名称。这里处理的是数据库配置和文件，和会话分页迁移解决的问题不同。没有对应存储条件和明确迁移需求时，只查看帮助。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163304986103081" title="检查旧会话 · 00:41">▶ 88</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163366038392099" title="迁移旧会话 · 00:43">▶ 89</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163444807470371" title="迁移本地数据库 · 00:48">▶ 90</a></div></section><section id="c9"><h2>第九章　把云端补丁带回正确的仓库</h2>
+<p><strong>版本提示</strong>　以下保留视频中的历史写法以便对照。编写时本机 Codex CLI 0.180.0 对 <code>codex cloud --help</code> 和 <code>codex apply --help</code> 均返回无法识别子命令。遇到相同情况，先用可用的云端任务页面或团队正常的代码评审流程完成相应步骤。下面的命令栏用于识别画面。</p>
+<table>
+<thead>
+<tr>
+<th>集</th>
+<th>片中写法</th>
+<th>操作所需的信息</th>
+<th>完成后应掌握</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>93</td>
+<td><code>codex cloud exec --env 环境编号 "检查首页"</code></td>
+<td>仓库和可用环境</td>
+<td>新任务的编号</td>
+</tr>
+<tr>
+<td>91</td>
+<td><code>codex cloud list</code></td>
+<td>任务描述与创建时间</td>
+<td>已有工作中哪条才是目标</td>
+</tr>
+<tr>
+<td>92</td>
+<td><code>codex cloud status 任务编号</code></td>
+<td>上一步选定的编号</td>
+<td>是等待、运行、失败还是完成</td>
+</tr>
+<tr>
+<td>94</td>
+<td><code>codex cloud diff 任务编号</code></td>
+<td>生成改动的那次任务</td>
+<td>文件范围、变动方向、意外删除</td>
+</tr>
+<tr>
+<td>95</td>
+<td><code>codex cloud apply 任务编号</code></td>
+<td>已核验的任务与目标工作目录</td>
+<td>本地实际出现的变化</td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>codex apply 任务编号</code></td>
+<td>另一集演示的应用入口</td>
+<td>也要核对落地结果，无需重复应用</td>
+</tr>
+</tbody>
+</table>
+<h3>用一张验收表挡住错误补丁</h3>
+<p>假设一项工作只要求把按钮移到右侧，并保持原来的颜色。看到差异里出现菜单文字、计费逻辑或大面积文件删除，就先暂停。若任务只做检查且没有生成任何修改，也就没有补丁要带回。</p>
+<p>接收前，记下目标仓库根目录、分支、起点提交和原有改动。接收后比较同样四项，确认新出现的差异能追溯到本次任务。即使云端状态显示完成，本机还需要启动页面、复测窄屏和核对点击去向。</p>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th>通过条件</th>
+<th>不通过时的下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件范围</td>
+<td>只涉及目标布局和相应测试</td>
+<td>逐个说明多出的文件，先别提交</td>
+</tr>
+<tr>
+<td>视觉表现</td>
+<td>两档宽度均可见，颜色保持原样</td>
+<td>记录视口宽度、边界与截图</td>
+</tr>
+<tr>
+<td>用户动作</td>
+<td>点击进入预期页面</td>
+<td>对照原路由和事件处理逻辑</td>
+</tr>
+<tr>
+<td>回退能力</td>
+<td>能区分原改动和这次引入的改动</td>
+<td>回到独立副本核验，保留原工作</td>
+</tr>
+</tbody>
+</table>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497376270732607" title="提交云端任务 · 00:42">▶ 93</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497215524031771" title="云端任务列表 · 00:42">▶ 91</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497313268043044" title="云端任务状态 · 00:41">▶ 92</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497418431958272" title="云端任务 diff · 00:40">▶ 94</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497544172997951" title="应用云端 diff · 00:42">▶ 95</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173597666741531" title="应用最近的 diff · 00:47">▶ 56</a></div></section><section id="c10"><h2>结课练习　用六句话还原一次工作</h2>
+<p>请找一份自己可以公开演示的小改动，依次回答下面六句。每一句都要能指出一个可以复查的对象。</p>
+<ol>
+<li>谁在什么时候提出了哪个要求？给出会话和相关消息。</li>
+<li>改动落在哪里？给出项目路径和实际工作树。</li>
+<li>哪一轮任务做了修改？给出任务编号和执行状态。</li>
+<li>有没有夹进别的工作？给出文件清单和差异。</li>
+<li>谁验证了预期行为？给出测试记录或截图。</li>
+<li>下次从哪里接手？给出保留的会话、待办和复核条件。</li>
+</ol>
+<p>六个答案连起来，就是一份交给同事也能继续使用的工作记录。更多命令可对照 <a href="https://developers.openai.com/codex/cli/reference/">Codex 命令参考</a> 和本机帮助。</p></section><h2 id="clips">抖音原片索引</h2><input type="search" placeholder="搜索集号、标题或工具" aria-label="搜索视频"/><div class="clip"><b>01<br/>01:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714932392019889450" title="读取会话 · read_thread · 01:47">▶ 读取会话 · read_thread</a></div><span>↗</span></div><div class="clip"><b>02<br/>01:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714968632488512783" title="列出会话 · list_threads · 01:40">▶ 列出会话 · list_threads</a></div><span>↗</span></div><div class="clip"><b>03<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714969512961002793" title="云端环境 · list_cloud_environments · 00:44">▶ 云端环境 · list_cloud_environments</a></div><span>↗</span></div><div class="clip"><b>04<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714969980831419657" title="交接进度 · get_handoff_status · 00:42">▶ 交接进度 · get_handoff_status</a></div><span>↗</span></div><div class="clip"><b>05<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7714970181277158699" title="会话快照 · wait_threads · 00:44">▶ 会话快照 · wait_threads</a></div><span>↗</span></div><div class="clip"><b>06<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715283736400547106" title="客户端更新 · check_app_update · 00:42">▶ 客户端更新 · check_app_update</a></div><span>↗</span></div><div class="clip"><b>07<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284267873455369" title="屏幕上下文 · capture_screen_context · 00:45">▶ 屏幕上下文 · capture_screen_context</a></div><span>↗</span></div><div class="clip"><b>08<br/>00:46</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284750323223844" title="工作区依赖路径 · load_workspace_dependencies · 00:46">▶ 工作区依赖路径 · load_workspace_dependencies</a></div><span>↗</span></div><div class="clip"><b>09<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284788533480754" title="工作区创建进度 · get_worktree_creation_status · 00:43">▶ 工作区创建进度 · get_worktree_creation_status</a></div><span>↗</span></div><div class="clip"><b>10<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715284839162858803" title="已归档会话 · list_archived_threads · 00:42">▶ 已归档会话 · list_archived_threads</a></div><span>↗</span></div><div class="clip"><b>11<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715759781071408384" title="当前附件 · list_attachments · 00:43">▶ 当前附件 · list_attachments</a></div><span>↗</span></div><div class="clip"><b>12<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760003281341738" title="用量额度 · get_usage_limits · 00:43">▶ 用量额度 · get_usage_limits</a></div><span>↗</span></div><div class="clip"><b>13<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760108491246882" title="读取会话终端 · read_thread_terminal · 00:44">▶ 读取会话终端 · read_thread_terminal</a></div><span>↗</span></div><div class="clip"><b>14<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760202133310735" title="项目列表 · list_projects · 00:43">▶ 项目列表 · list_projects</a></div><span>↗</span></div><div class="clip"><b>15<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7715760398565117203" title="交接会话 · handoff_thread · 00:44">▶ 交接会话 · handoff_thread</a></div><span>↗</span></div><div class="clip"><b>16<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159623689997609" title="修改标题 · set_thread_title · 00:41">▶ 修改标题 · set_thread_title</a></div><span>↗</span></div><div class="clip"><b>17<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159679251959055" title="分叉会话 · fork_thread · 00:43">▶ 分叉会话 · fork_thread</a></div><span>↗</span></div><div class="clip"><b>18<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159814589566249" title="删除会话 · delete_thread · 00:40">▶ 删除会话 · delete_thread</a></div><span>↗</span></div><div class="clip"><b>19<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716159930977242403" title="已读或未读 · set_thread_read_state · 00:41">▶ 已读或未读 · set_thread_read_state</a></div><span>↗</span></div><div class="clip"><b>20<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716160053912390955" title="归档或恢复 · set_thread_archived · 00:45">▶ 归档或恢复 · set_thread_archived</a></div><span>↗</span></div><div class="clip"><b>21<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716410720056888585" title="打开会话页面 · navigate_to_codex_page · 00:40">▶ 打开会话页面 · navigate_to_codex_page</a></div><span>↗</span></div><div class="clip"><b>22<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411272815807795" title="新建会话 · create_thread · 00:43">▶ 新建会话 · create_thread</a></div><span>↗</span></div><div class="clip"><b>23<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411385374051619" title="更新进行中摘要 · update_running_summary · 00:43">▶ 更新进行中摘要 · update_running_summary</a></div><span>↗</span></div><div class="clip"><b>24<br/>00:39</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411484376435987" title="生成分享链接 · share_thread · 00:39">▶ 生成分享链接 · share_thread</a></div><span>↗</span></div><div class="clip"><b>25<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716411562394651923" title="移动到项目 · move_thread_to_project · 00:44">▶ 移动到项目 · move_thread_to_project</a></div><span>↗</span></div><div class="clip"><b>26<br/>00:39</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776144938290466" title="结束语音 · end_realtime_voice_call · 00:39">▶ 结束语音 · end_realtime_voice_call</a></div><span>↗</span></div><div class="clip"><b>27<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776245798653227" title="给会话发消息 · send_message_to_thread · 00:45">▶ 给会话发消息 · send_message_to_thread</a></div><span>↗</span></div><div class="clip"><b>28<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776327243795727" title="置顶或移动分组 · move_thread_to_sidebar_section · 00:40">▶ 置顶或移动分组 · move_thread_to_sidebar_section</a></div><span>↗</span></div><div class="clip"><b>29<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776422471191823" title="创建工作区 · create_worktree · 00:44">▶ 创建工作区 · create_worktree</a></div><span>↗</span></div><div class="clip"><b>30<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7716776517279305010" title="在桌面打开文件 · open_in_codex · 00:40">▶ 在桌面打开文件 · open_in_codex</a></div><span>↗</span></div><div class="clip"><b>31<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131038996139304" title="归档工作区 · archive_worktree · 00:41">▶ 归档工作区 · archive_worktree</a></div><span>↗</span></div><div class="clip"><b>32<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131118125813032" title="恢复工作区 · restore_worktree · 00:40">▶ 恢复工作区 · restore_worktree</a></div><span>↗</span></div><div class="clip"><b>33<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717131508510772516" title="挂接工作区 · attach_worktree · 00:42">▶ 挂接工作区 · attach_worktree</a></div><span>↗</span></div><div class="clip"><b>34<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717133795945631014" title="添加附件 · create_attachment · 00:40">▶ 添加附件 · create_attachment</a></div><span>↗</span></div><div class="clip"><b>35<br/>00:39</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717134349358877967" title="移除附件 · remove_attachment · 00:39">▶ 移除附件 · remove_attachment</a></div><span>↗</span></div><div class="clip"><b>36<br/>00:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591518143401250" title="侧栏排序和分组 · update_sidebar_preferences · 00:47">▶ 侧栏排序和分组 · update_sidebar_preferences</a></div><span>↗</span></div><div class="clip"><b>37<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591741116779826" title="删除侧栏分组 · delete_sidebar_section · 00:40">▶ 删除侧栏分组 · delete_sidebar_section</a></div><span>↗</span></div><div class="clip"><b>38<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717591914568092966" title="新建侧栏分组 · create_sidebar_section · 00:42">▶ 新建侧栏分组 · create_sidebar_section</a></div><span>↗</span></div><div class="clip"><b>39<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717592119673752886" title="移动项目分组 · move_project_to_sidebar_section · 00:44">▶ 移动项目分组 · move_project_to_sidebar_section</a></div><span>↗</span></div><div class="clip"><b>40<br/>00:38</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717592313748327695" title="重命名侧栏分组 · rename_sidebar_section · 00:38">▶ 重命名侧栏分组 · rename_sidebar_section</a></div><span>↗</span></div><div class="clip"><b>41<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956139664575787" title="重排侧栏分组 · reorder_sidebar_sections · 00:42">▶ 重排侧栏分组 · reorder_sidebar_sections</a></div><span>↗</span></div><div class="clip"><b>42<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956392040008998" title="重排分组内会话 · reorder_section · 00:43">▶ 重排分组内会话 · reorder_section</a></div><span>↗</span></div><div class="clip"><b>43<br/>00:46</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956612102688042" title="重排项目 · reorder_sidebar_projects · 00:46">▶ 重排项目 · reorder_sidebar_projects</a></div><span>↗</span></div><div class="clip"><b>44<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717956821394263346" title="查看或登记自动化 · 00:44">▶ 查看或登记自动化</a></div><span>↗</span></div><div class="clip"><b>45<br/>00:46</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7717957022175464755" title="新建 LaTeX 项目 · 00:46">▶ 新建 LaTeX 项目</a></div><span>↗</span></div><div class="clip"><b>46<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718341997295193378" title="编译 LaTeX · 00:45">▶ 编译 LaTeX</a></div><span>↗</span></div><div class="clip"><b>47<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342159086259490" title="交互界面 · 00:45">▶ 交互界面</a></div><span>↗</span></div><div class="clip"><b>48<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342393543658787" title="非交互执行 · 00:43">▶ 非交互执行</a></div><span>↗</span></div><div class="clip"><b>49<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342602751331627" title="继续会话 · 00:42">▶ 继续会话</a></div><span>↗</span></div><div class="clip"><b>50<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718342793650851113" title="给会话排队 · 00:44">▶ 给会话排队</a></div><span>↗</span></div><div class="clip"><b>51<br/>00:48</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797292941217051" title="分叉会话 · 00:48">▶ 分叉会话</a></div><span>↗</span></div><div class="clip"><b>52<br/>00:38</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797526077361435" title="归档会话 · 00:38">▶ 归档会话</a></div><span>↗</span></div><div class="clip"><b>53<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797660039286016" title="恢复归档 · 00:43">▶ 恢复归档</a></div><span>↗</span></div><div class="clip"><b>54<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718797886498098482" title="删除会话 · 00:45">▶ 删除会话</a></div><span>↗</span></div><div class="clip"><b>55<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7718798004903267635" title="会话中心 · 00:42">▶ 会话中心</a></div><span>↗</span></div><div class="clip"><b>56<br/>00:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173597666741531" title="应用最近的 diff · 00:47">▶ 应用最近的 diff</a></div><span>↗</span></div><div class="clip"><b>57<br/>00:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173761647398154" title="代码审查 · 00:47">▶ 代码审查</a></div><span>↗</span></div><div class="clip"><b>58<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719173946880314662" title="诊断安装 · 00:43">▶ 诊断安装</a></div><span>↗</span></div><div class="clip"><b>59<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719174082821967104" title="功能开关列表 · 00:45">▶ 功能开关列表</a></div><span>↗</span></div><div class="clip"><b>60<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719174303811456299" title="打开功能开关 · 00:45">▶ 打开功能开关</a></div><span>↗</span></div><div class="clip"><b>61<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719525929764146441" title="关闭功能开关 · 00:40">▶ 关闭功能开关</a></div><span>↗</span></div><div class="clip"><b>62<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719527365390519590" title="模型目录原文 · 00:43">▶ 模型目录原文</a></div><span>↗</span></div><div class="clip"><b>63<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719527812348005642" title="调试应用服务 · 00:41">▶ 调试应用服务</a></div><span>↗</span></div><div class="clip"><b>64<br/>00:49</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719528070700436746" title="提示词输入 · 00:49">▶ 提示词输入</a></div><span>↗</span></div><div class="clip"><b>65<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719528279186623782" title="沙箱中运行 · 00:40">▶ 沙箱中运行</a></div><span>↗</span></div><div class="clip"><b>66<br/>00:48</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719837626630507814" title="卸载旧沙箱 · 00:48">▶ 卸载旧沙箱</a></div><span>↗</span></div><div class="clip"><b>67<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838181943872809" title="打开桌面 · 00:45">▶ 打开桌面</a></div><span>↗</span></div><div class="clip"><b>68<br/>00:38</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838275728444672" title="启动应用服务 · 00:38">▶ 启动应用服务</a></div><span>↗</span></div><div class="clip"><b>69<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838368691064090" title="停止应用服务 · 00:41">▶ 停止应用服务</a></div><span>↗</span></div><div class="clip"><b>70<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7719838454443478281" title="重启应用服务 · 00:44">▶ 重启应用服务</a></div><span>↗</span></div><div class="clip"><b>71<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286481994108196" title="应用服务版本 · 00:41">▶ 应用服务版本</a></div><span>↗</span></div><div class="clip"><b>72<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286570753838355" title="安装服务管理 · 00:44">▶ 安装服务管理</a></div><span>↗</span></div><div class="clip"><b>73<br/>00:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286662571330859" title="更新应用服务 · 00:47">▶ 更新应用服务</a></div><span>↗</span></div><div class="clip"><b>74<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286750437952802" title="启用远程控制 · 00:43">▶ 启用远程控制</a></div><span>↗</span></div><div class="clip"><b>75<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720286785582042406" title="关闭远程控制 · 00:40">▶ 关闭远程控制</a></div><span>↗</span></div><div class="clip"><b>76<br/>00:45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720683938997439782" title="代理应用服务 · 00:45">▶ 代理应用服务</a></div><span>↗</span></div><div class="clip"><b>77<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684094798974246" title="生成 TypeScript 绑定 · 00:43">▶ 生成 TypeScript 绑定</a></div><span>↗</span></div><div class="clip"><b>78<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684166378966281" title="生成 JSON Schema · 00:42">▶ 生成 JSON Schema</a></div><span>↗</span></div><div class="clip"><b>79<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684251099811099" title="启动远程控制 · 00:42">▶ 启动远程控制</a></div><span>↗</span></div><div class="clip"><b>80<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7720684324667870527" title="停止远程控制 · 00:40">▶ 停止远程控制</a></div><span>↗</span></div><div class="clip"><b>81<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381583973846323" title="远程配对码 · 00:43">▶ 远程配对码</a></div><span>↗</span></div><div class="clip"><b>82<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381674176548096" title="独立执行服务 · 00:44">▶ 独立执行服务</a></div><span>↗</span></div><div class="clip"><b>83<br/>00:44</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381758612032810" title="转发执行服务 · 00:44">▶ 转发执行服务</a></div><span>↗</span></div><div class="clip"><b>84<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381851218087194" title="登录状态 · 00:40">▶ 登录状态</a></div><span>↗</span></div><div class="clip"><b>85<br/>00:47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7721381932642143524" title="退出登录 · 00:47">▶ 退出登录</a></div><span>↗</span></div><div class="clip"><b>86<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163143069256986" title="更新命令行 · 00:42">▶ 更新命令行</a></div><span>↗</span></div><div class="clip"><b>87<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163201265126696" title="补全脚本 · 00:41">▶ 补全脚本</a></div><span>↗</span></div><div class="clip"><b>88<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163304986103081" title="检查旧会话 · 00:41">▶ 检查旧会话</a></div><span>↗</span></div><div class="clip"><b>89<br/>00:43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163366038392099" title="迁移旧会话 · 00:43">▶ 迁移旧会话</a></div><span>↗</span></div><div class="clip"><b>90<br/>00:48</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722163444807470371" title="迁移本地数据库 · 00:48">▶ 迁移本地数据库</a></div><span>↗</span></div><div class="clip"><b>91<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497215524031771" title="云端任务列表 · 00:42">▶ 云端任务列表</a></div><span>↗</span></div><div class="clip"><b>92<br/>00:41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497313268043044" title="云端任务状态 · 00:41">▶ 云端任务状态</a></div><span>↗</span></div><div class="clip"><b>93<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497376270732607" title="提交云端任务 · 00:42">▶ 提交云端任务</a></div><span>↗</span></div><div class="clip"><b>94<br/>00:40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497418431958272" title="云端任务 diff · 00:40">▶ 云端任务 diff</a></div><span>↗</span></div><div class="clip"><b>95<br/>00:42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7722497544172997951" title="应用云端 diff · 00:42">▶ 应用云端 diff</a></div><span>↗</span></div><p>本版更新于 2026-12-29　·　<a href="#top">返回开头 ↑</a></p></article></main><script>
+const q=document.querySelector('input');
+if(q)q.oninput=()=>{for(const x of document.querySelectorAll('.clip'))x.style.display=x.textContent.toLowerCase().includes(q.value.trim().toLowerCase())?'grid':'none'};
+onscroll=()=>document.querySelector('#meter').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
+</script></body></html>

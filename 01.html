@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code 常用命令</title><style>*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:#fbfaf6;color:#202c31;font:17px/1.92 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#9e4522}header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:.75rem 5vw;background:#fbfaf6f5;border-bottom:1px solid #dddcd3;font-size:14px}header a{text-decoration:none;font-weight:650}header b{font-size:12px;letter-spacing:.12em}main{width:min(92vw,1110px);margin:3rem auto 7rem}.layout{display:grid;grid-template-columns:240px minmax(0,755px);gap:6%;justify-content:center}aside{align-self:start;position:sticky;top:5rem;max-height:85vh;overflow:auto;font-size:14px}aside a{display:block;text-decoration:none;padding:.55rem .5rem;border-bottom:1px solid #e2e2da;line-height:1.6}aside h4,.tag{font:600 12px/1.65 ui-monospace,monospace;letter-spacing:.14em}article{min-width:0}.cover{position:relative;overflow:hidden;background:var(--ink);color:#fff8e9;border-radius:4px;padding:2.4rem 2.5rem;margin-bottom:2rem}.cover:after{content:"";display:block;border:2px solid currentColor;border-radius:50%;width:280px;height:280px;position:absolute;right:-140px;top:-155px;opacity:.17;box-shadow:0 0 0 18px var(--ink),0 0 0 19px currentColor,0 0 0 40px var(--ink),0 0 0 41px currentColor}.cover h1{font:700 clamp(2rem,4vw,2.8rem)/1.3 "Songti SC",serif;margin:2.8rem 0 .65rem}.cover p{margin:.5rem 0}.cover footer{margin-top:2.8rem;border-top:1px solid #ffffff5e;padding-top:.8rem;font-size:13px;letter-spacing:.06em}h2,h3{line-height:1.5;color:var(--ink);text-wrap:balance}h2{font:700 1.6em/1.5 "Songti SC",serif;margin:3.8rem 0 1.3rem;padding-top:1.25rem;border-top:2px solid var(--ink)}h3{font-size:1.14em;margin:2.1rem 0 1rem}p,li{text-align:justify}li{margin:.4rem 0}ul,ol{padding-left:1.45rem}code{background:#edece5;font: .91em/1.5 ui-monospace,monospace;padding:.12em .23em;border-radius:3px}pre{background:#192c32;color:#f3f2db;border-radius:5px;padding:1.2rem;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}blockquote{margin:1.5rem 0;padding:.1rem 1.4rem;border-left:3px solid var(--ink);background:#f0efe7;font-size:.97em}table{width:100%;border-collapse:collapse;margin:1.6rem 0;line-height:1.65;font-size:.89em}td,th{text-align:left;padding:.75rem .6rem;border-bottom:1px solid #d6d8d3;vertical-align:top}th{background:var(--ink);color:white;font-weight:500}td:first-child{min-width:3.6em}td:nth-child(2){max-width:15rem}tr:nth-child(even){background:#f3f2eb}button,input{font:inherit}button{cursor:pointer}button,.badge{color:var(--ink);background:transparent;border:1px solid currentColor;padding:.35em .8em;border-radius:4px}.watch{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin:1.7rem 0;font-size:14px}.watch a{text-decoration:none;border:1px solid #ccd1c8;border-radius:4px;padding:.1em .55em}.watch a:hover{background:#eeeae2}.clip{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:start;gap:1em;font-size:14px;padding:1rem 0;border-bottom:1px solid #dddfd7;line-height:1.6}.clip b{color:var(--ink)}.clip a{display:block}.clip small{color:#5e6867}.clip span{display:block;margin-top:.25rem}input{width:100%;padding:.55em .9em;border:1px solid #a9b3aa;background:white;border-radius:4px}dialog{background:#162228;color:white;width:min(920px,95vw);border:none;border-radius:.5em;padding:1rem}dialog::backdrop{background:#0d191ddd}dialog button{color:white;float:right}dialog p{margin:0 0 1em;font-size:15px}video{width:100%;max-height:72vh;background:black}.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:2rem 0}.shelf .cover{padding:1.6rem;display:flex;flex-direction:column;min-height:320px;margin:0 0 .9rem}.shelf .cover h1{font-size:1.8rem}.shelf .cover p{font-size:15px}.shelf .cover footer{margin-top:auto}.shelf a{display:inline-block;margin-right:1em}.shelf .book{display:block;text-decoration:none;margin:0 0 .5rem}.shelf .book:hover{transform:translateY(-3px)}.lead{max-width:38em}#meter{position:absolute;bottom:-1px;left:0;height:3px;background:var(--ink)}
+@media(max-width:900px){.layout,.shelf{display:block}aside{position:static;max-height:none;margin-bottom:2rem}aside a{display:inline-block;margin-right:.4rem}main{margin-top:1rem}.shelf section{margin-bottom:2.5em}.shelf .cover{min-height:250px}.cover{padding:1.35rem}body{font-size:16px}header b{display:none}th,td{padding:.6em .36em}table{font-size:13px;table-layout:fixed}tr>:first-child{width:20%}.clip{gap:.5em;grid-template-columns:3rem 1fr auto}}
+@media print{header,aside,dialog,input,.watch{display:none}main,.layout{display:block;width:100%;margin:0}.cover,th{color:#222}h2{break-before:page}pre,blockquote,tr,.clip{break-inside:avoid}body{font-size:11pt}pre{color:black}.shelf{display:block}}
+@media(max-width:900px){aside{max-height:11em;overflow:auto}aside a{font-size:13px}}.clip a{overflow-wrap:anywhere}</style></head>
+<body style="--ink:#89402a"><header><a href="index.html">← 三册书架</a><b>Claude Code 常用命令</b><a href="#clips">视频 20</a><a href="01.epub" download>下载 EPUB</a><div id="meter"></div></header><main class="layout" id="top"><aside><h4>本册目录</h4><a href="#c1">第一章　同事有的选项，我怎么找不到</a><a href="#c2">第二章　先认账号，再认首页</a><a href="#c3">第三章　昨天的线索有三条</a><a href="#c4">第四章　那八元运费是怎么来的</a><a href="#c5">第五章　布局试验和导出测试同时开始</a><a href="#c6">结课练习　给下一班留一条可复现的路径</a><a href="#clips">抖音原片索引与搜索</a></aside><article><div class="cover" style="--ink:#89402a"><div class="tag">AI 编程实践　 /　VOL. 01</div><h1>Claude Code 常用命令</h1><p>在小店网站上完成第一次排查</p><footer>卷 01　 /　20 集　 /　19 分钟</footer></div><p>视频来源为抖音作者「有一个全栈的梦」的<a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/collection/7723561408578717747/1">《Claude Code 常用命令》</a>。本书依据各集简介和演示画面重新编写，补充案例、练习和核对方法。片中编号与数据用于教学。</p><p>你刚接手一家小店的网站。同事说新版本能把测试放到后台，店长却在等另一个答案——顾客买满一百元，为什么仍然收了八元运费？</p>
+<p>这本书把二十条短课串成一次值班。你可以一路跟着查，也可以先翻到手边的问题。练习中的目录、模型名和订单都是示例。用自己的练习仓库替换它们，终端里只输入代码框中的内容。需要打开对话的地方，等界面出现再输入引文。</p><section id="c1"><h2>第一章　同事有的选项，我怎么找不到</h2>
+<h3>先把两个版本号写在一起</h3>
+<pre><code class="language-sh">claude --version
+claude --help
+</code></pre>
+<p>第一行回答当前这个终端究竟在用哪一版。第 1 集把 2.1.285 与 2.1.300 放在一起，两个人若都只报「2.1」，这条线索就丢了。第二行回答眼前这个程序接受哪些写法。想接回昨天的工作，在帮助里查找 <code>continue</code>，把长选项和旁边的 <code>-c</code> 一起读。</p>
+<p>这里有三个容易漏掉的细节。命令名和选项之间有一个空格，长选项用两个半角短横线，画面里的 <code>$</code> 是提示符。收到「找不到命令」时，终端还没运行到处理选项那一步，先查安装位置。</p>
+<h3>把“更新过了”变成可验证的事实</h3>
+<p>在 macOS 或 Linux 上可先执行 <code>type -a claude</code> 看有哪些入口，再用 <code>claude doctor</code> 读安装诊断。第 7 集里，终端选中了 <code>/usr/local/bin/claude</code>，使用者以为自己运行的是 <code>~/.local/bin/claude</code>。如果你更新了后者，前者的版本号自然不会动。保留两个路径，弄清安装来源后再调整调用顺序，先别删除任何一份。</p>
+<p>若使用官方原生安装版，确实需要升级时运行 <code>claude update</code>。提示中出现新的目标版本，表示发生了更新。显示 <code>up to date</code>，表示这个更新通道没有更高的可用版本。重新打开终端，再查一次版本和目标选项。</p>
+<p>团队若在复现故障，先问清要跟的是稳定通道还是某个确定版本。选择通道可用 <code>claude install stable</code>。要复现某次构建，可在确认版本存在后用 <code>claude install 2.1.285</code> 这样的写法。安装会改变本机环境，示例中的旧版本只用于解释语法。</p>
+<p><strong>交班练习</strong>　写出一行环境记录。例如「原生安装，当前路径在用户目录，版本 2.1.358，帮助中能找到 --bg」。若两台机器版本相同而入口仍不同，下一步核对账号权限、平台和项目设置。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561751383526666" title="怎么查当前版本？ · 00:57">▶ 01</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562934399454500" title="忘了命令怎么查？ · 00:55">▶ 05</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936925375106330" title="安装哪里出了问题？ · 00:54">▶ 07</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561808312814882" title="怎么手动更新？ · 01:01">▶ 02</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936796828028198" title="装稳定版？ · 00:59">▶ 06</a></div></section><section id="c2"><h2>第二章　先认账号，再认首页</h2>
+<h3>浏览器和终端各查一次</h3>
+<p>新电脑上先执行 <code>claude auth status</code>。在演示的结构化结果里，<code>loggedIn</code> 为 <code>false</code> 才需要进入登录流程。若为 <code>true</code>，仍要核对当前身份是否属于这次工作所用的账户。只记录结论，别把完整账号信息贴到项目群里。</p>
+<p>需要登录时，用 <code>claude auth login</code> 打开授权流程。浏览器可能沿用上次使用者的账号，确认显示的身份再授权。回到发起命令的那个终端，等它报告结果，重新检查状态。两个窗口分别证明「批准过」和「这里能用」。</p>
+<p>在借来的电脑上收工时，执行 <code>claude auth logout</code>，再查状态。若还有别的认证来源，单凭一个退出提示无法断定整台设备已无访问权限。浏览器也要单独检查。</p>
+<h3>给第一次对话一个可核对的答案</h3>
+<p>进入网站所在目录。先执行 <code>pwd</code>，再执行 <code>claude</code>。交互界面出现后，试着把问题缩到只需返回一个路径。</p>
+<blockquote>
+<p>只读检查当前网站。首页入口在哪个文件？请先给出相对路径，再给一条能证明它是首页的路由或标题依据。暂不修改文件。</p>
+</blockquote>
+<p>片中得到的是 <code>src/pages/index.html</code>。如果你的项目有同名的打包产物，检查路径指向的文件能否追溯到项目源码。最省事的复核是打开它，找一句店铺独有的文字，再从路由入口确认页面确实会加载这份文件。</p>
+<h3>文案只问一次</h3>
+<pre><code class="language-sh">claude -p &quot;把缺货改成一句给顾客看的提示，限十五个汉字，不承诺补货时间。&quot;
+</code></pre>
+<p>输出后回到终端，就可以继续做别的事。「这款商品暂时售罄」符合约束。「明早再来看看」暗示了一个还没有确认的时间。把这种差别写进提问，能减少返工。<code>-p</code> 控制交互方式，本身不保证只读。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562165701020969" title="登录了吗？ · 00:56">▶ 03</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937011333074212" title="新电脑怎么登录？ · 00:55">▶ 08</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937113774787894" title="怎么退出账号？ · 00:58">▶ 09</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562516164382003" title="怎么开始第一轮对话？ · 00:55">▶ 04</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937190719376667" title="怎样只问一句就拿到答案？ · 00:57">▶ 10</a></div></section><section id="c3"><h2>第三章　昨天的线索有三条</h2>
+<p>昨天先查了购物车数量，接着看运费，最后又聊到周末报名。今天一早敲下 <code>claude -c</code>，眼前出现的很可能是报名按钮。继续最近一次会话，取决于<strong>当前目录和最后一次讨论</strong>。在追问前先让它复述上次停在了哪一步。</p>
+<h3>给每条线索一个落点</h3>
+<table>
+<thead>
+<tr>
+<th>要做的事</th>
+<th>终端输入</th>
+<th>恢复后先核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接着当前目录的最近一条</td>
+<td><code>claude -c</code></td>
+<td>上次尚未完成的检查</td>
+</tr>
+<tr>
+<td>从列表中挑选</td>
+<td><code>claude -r</code></td>
+<td>标题、时间和最后一轮</td>
+</tr>
+<tr>
+<td>按名字找运费问题</td>
+<td><code>claude -r "运费排查"</code></td>
+<td>满百订单和八元运费</td>
+</tr>
+<tr>
+<td>给新工作起名字</td>
+<td><code>claude --name "周末报名验收"</code></td>
+<td>恢复列表中的显示名</td>
+</tr>
+</tbody>
+</table>
+<p>片中的购物车问题要检查「数量改变后，合计是否重算」。运费问题要检查「刚好达到门槛，费用是否清零」。两者都出现了总金额，很容易接错。恢复后让助手讲一个具体输入和一个预期结果，比问「还记得昨天吗」有效。</p>
+<h3>从一个决定分出两种方案</h3>
+<p>原会话里已经决定让两个按钮并排。想讨论上下排列，同时保留并排方案的讨论，可以从已命名的会话继续并分叉。</p>
+<pre><code class="language-sh">claude -r &quot;周末报名验收&quot; --fork-session
+</code></pre>
+<blockquote>
+<p>继承原来的文案和屏幕宽度，只讨论把报名按钮单独放一行。列出节省的横向空间和新增的纵向占用，暂时不改代码。</p>
+</blockquote>
+<p>回到原会话，核对最新记录仍停在分叉点。两条讨论可以有不同结论，但如果它们都在同一路径编辑文件，文件依旧会相互影响。真正准备动手时，转到第五章的工作树。</p>
+<p><strong>小测</strong>　今天刚问过库存，想接回昨天的运费排查，应选哪条命令？答案是指定名字或编号恢复。若列表有两条同名记录，先按时间和上次的订单金额判别。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359627583917312" title="昨天的工作怎么接着做？ · 00:57">▶ 11</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359725994741027" title="怎么指定要恢复的会话？ · 00:54">▶ 12</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359826805001513" title="怎么给新会话起名字？ · 00:57">▶ 13</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359937719110952" title="怎么分开试方案？ · 00:57">▶ 14</a></div></section><section id="c4"><h2>第四章　那八元运费是怎么来的</h2>
+<h3>让计划先接受一次审查</h3>
+<pre><code class="language-sh">claude --permission-mode plan
+</code></pre>
+<blockquote>
+<p>只梳理从购物车到结算页的金额路径。规则是商品金额满 100 元免运费，未满收 8 元。请列出费用计算、页面提示和边界测试的位置，标明尚不确定的口径。</p>
+</blockquote>
+<p>这一轮先看计划覆盖了什么。若它只说「检查运费函数」，追问页面显示的「再买多少元包邮」是否也取同一份金额。测试时先假设没有优惠券，也没有额外税费。把规则翻译成可以逐行核验的账单。</p>
+<table>
+<thead>
+<tr>
+<th>商品金额</th>
+<th>运费</th>
+<th>应付合计</th>
+<th>这一行能发现什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99 元</td>
+<td>8 元</td>
+<td>107 元</td>
+<td>提前免邮</td>
+</tr>
+<tr>
+<td>100 元</td>
+<td>0 元</td>
+<td>100 元</td>
+<td>把“大于等于”写成“大于”</td>
+</tr>
+<tr>
+<td>101 元</td>
+<td>0 元</td>
+<td>101 元</td>
+<td>超过门槛仍计费</td>
+</tr>
+</tbody>
+</table>
+<p>如果只有中间一行失败，先查比较符号。如果使用 5 元优惠券后才失败，先请店长确认门槛按折前还是折后计算。把规则补齐，再增加一组测试。<strong>同一现象可能来自两种业务定义，单靠换模型很难分辨。</strong></p>
+<h3>复核时只改变一个条件</h3>
+<p>第 16 集用 <code>claude --model sonnet</code> 选择模型。先核对账号能否使用它，再看界面实际显示的模型。做第二次审查时，保持代码版本、金额样本和提问一致，比较两份答案各自引用的文件和遗漏的测试。若有人多给了一个结论，要求指出依据。</p>
+<h3>字段横跨两个仓库时</h3>
+<p>假设终端在 <code>web</code>，相邻目录 <code>api</code> 保存接口定义。用 <code>claude --add-dir ../api</code> 增加这一处可访问路径。先确认目录内容适合本次任务，并限定要比对的文件。</p>
+<blockquote>
+<p>在 api/order.ts 找出订单状态 2 的业务含义，再追踪到 web/status.ts 中对应的展示文案。返回两边的定义和转换位置，不写入文件。</p>
+</blockquote>
+<p>片中把数值 2 和 <code>shipped</code> 摆在一起。只看字面无法判断映射对错，还要确认接口约定、响应样本及前端转换表。把同一笔订单的值从源头走到屏幕，在哪一步变了含义，就把测试放在哪里。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724360080296135978" title="先做计划？ · 00:59">▶ 15</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708396003265811" title="怎么选模型？ · 00:58">▶ 16</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708558188645647" title="怎么加相邻目录？ · 01:01">▶ 17</a></div></section><section id="c5"><h2>第五章　布局试验和导出测试同时开始</h2>
+<h3>给改动单独的目录</h3>
+<p>运费修到一半，店长想看看结算页换个排版。先在原 Git 仓库里记下 <code>git status --short</code> 和当前分支，再启动 <code>claude -w checkout-layout</code>。片中的独立目录落在 <code>.claude/worktrees/checkout-layout</code>。以实际返回路径为准。</p>
+<p>在新位置检查 <code>git rev-parse --show-toplevel</code> 和 <code>git status --short</code>，再开始试排。若新布局依赖尚未提交的运费补丁，先判断新目录里有没有那份改动。工作树有自己的工作文件，不能想当然地把原目录的未提交内容当作起点。</p>
+<p>完成试验后分别检查两个目录。预期是新目录只出现排版改动，原目录仍保留运费工作。若两边都写向同一输出目录或数据库，还要独立设置测试输出位置。</p>
+<h3>给等待中的任务一个身份</h3>
+<pre><code class="language-sh">claude --bg &quot;运行项目已有的导出测试，汇总通过数、失败数和首个失败用例，不修改源码。&quot;
+</code></pre>
+<p>把返回编号和启动目录一起记下来。终端重新可输入时，后台工作可能才刚开始。用 <code>claude agents</code> 查看列表。第 20 集里一条订单检查还在运行，另一条导出任务等人回答保存位置。等输入的任务需要有人处理，单纯多等十分钟没有用。</p>
+<p>提供路径前，确认 <code>./test-output/</code> 相对哪个目录，是否已有同名文件。根据任务编号回看最终结果。片中 40 项通过 39 项，失败 1 项。若交班只写「测试跑完」，下一位还得从头找失败原因。</p>
+<p><strong>可复制的交班单</strong></p>
+<blockquote>
+<p>工作目录 <strong><em>_，会话名或编号 </em></strong><em>。预期共 40 项，通过 <strong><em>_，失败 </em></strong></em>，跳过 <strong><em>_。首个失败用例 </em></strong><em>，复现命令 <strong><em>_，输出位置 </em></strong></em>。尚待决定 ____。</p>
+</blockquote>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 18</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 19</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 20</a></div></section><section id="c6"><h2>结课练习　给下一班留一条可复现的路径</h2>
+<p>在练习项目里新建一条「满百免邮」会话，要求只写验收计划。用 99、100、101 元三组样本检查它，关掉终端，再按名字恢复。分叉讨论优惠券口径。最后请另一人只看交班单，指出哪一条讨论能找到原始规则，哪一条仍需店长确认。</p>
+<p>自评时检查三项。能找回同一笔订单，能解释为什么刚好一百元最重要，能说清哪些文件从未改过。三项都有可查证据，这次排查就能交给下一班。</p>
+<p>本册用 Claude Code 2.1.358 的本机帮助核对主要写法。版本与安装渠道可能改变选项，可结合 <a href="https://code.claude.com/docs/en/cli-reference">Claude Code 命令行参考</a> 与本机帮助复核。</p></section><h2 id="clips">抖音原片索引</h2><input type="search" placeholder="搜索集号、标题或工具" aria-label="搜索视频"/><div class="clip"><b>01<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561751383526666" title="怎么查当前版本？ · 00:57">▶ 怎么查当前版本？</a></div><span>↗</span></div><div class="clip"><b>02<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561808312814882" title="怎么手动更新？ · 01:01">▶ 怎么手动更新？</a></div><span>↗</span></div><div class="clip"><b>03<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562165701020969" title="登录了吗？ · 00:56">▶ 登录了吗？</a></div><span>↗</span></div><div class="clip"><b>04<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562516164382003" title="怎么开始第一轮对话？ · 00:55">▶ 怎么开始第一轮对话？</a></div><span>↗</span></div><div class="clip"><b>05<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562934399454500" title="忘了命令怎么查？ · 00:55">▶ 忘了命令怎么查？</a></div><span>↗</span></div><div class="clip"><b>06<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936796828028198" title="装稳定版？ · 00:59">▶ 装稳定版？</a></div><span>↗</span></div><div class="clip"><b>07<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936925375106330" title="安装哪里出了问题？ · 00:54">▶ 安装哪里出了问题？</a></div><span>↗</span></div><div class="clip"><b>08<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937011333074212" title="新电脑怎么登录？ · 00:55">▶ 新电脑怎么登录？</a></div><span>↗</span></div><div class="clip"><b>09<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937113774787894" title="怎么退出账号？ · 00:58">▶ 怎么退出账号？</a></div><span>↗</span></div><div class="clip"><b>10<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937190719376667" title="怎样只问一句就拿到答案？ · 00:57">▶ 怎样只问一句就拿到答案？</a></div><span>↗</span></div><div class="clip"><b>11<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359627583917312" title="昨天的工作怎么接着做？ · 00:57">▶ 昨天的工作怎么接着做？</a></div><span>↗</span></div><div class="clip"><b>12<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359725994741027" title="怎么指定要恢复的会话？ · 00:54">▶ 怎么指定要恢复的会话？</a></div><span>↗</span></div><div class="clip"><b>13<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359826805001513" title="怎么给新会话起名字？ · 00:57">▶ 怎么给新会话起名字？</a></div><span>↗</span></div><div class="clip"><b>14<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359937719110952" title="怎么分开试方案？ · 00:57">▶ 怎么分开试方案？</a></div><span>↗</span></div><div class="clip"><b>15<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724360080296135978" title="先做计划？ · 00:59">▶ 先做计划？</a></div><span>↗</span></div><div class="clip"><b>16<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708396003265811" title="怎么选模型？ · 00:58">▶ 怎么选模型？</a></div><span>↗</span></div><div class="clip"><b>17<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708558188645647" title="怎么加相邻目录？ · 01:01">▶ 怎么加相邻目录？</a></div><span>↗</span></div><div class="clip"><b>18<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 怎么单独试一版新布局？</a></div><span>↗</span></div><div class="clip"><b>19<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 长任务怎么放到后台跑？</a></div><span>↗</span></div><div class="clip"><b>20<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 几个后台任务怎么分清？</a></div><span>↗</span></div><p>本版更新于 2026-12-29　·　<a href="#top">返回开头 ↑</a></p></article></main><script>
+const q=document.querySelector('input');
+if(q)q.oninput=()=>{for(const x of document.querySelectorAll('.clip'))x.style.display=x.textContent.toLowerCase().includes(q.value.trim().toLowerCase())?'grid':'none'};
+onscroll=()=>document.querySelector('#meter').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
+</script></body></html>
