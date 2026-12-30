@@ -2,8 +2,8 @@
 @media(max-width:900px){.layout,.shelf{display:block}aside{position:static;max-height:none;margin-bottom:2rem}aside a{display:inline-block;margin-right:.4rem}main{margin-top:1rem}.shelf section{margin-bottom:2.5em}.shelf .cover{min-height:250px}.cover{padding:1.35rem}body{font-size:16px}header b{display:none}th,td{padding:.6em .36em}table{font-size:13px;table-layout:fixed}tr>:first-child{width:20%}.clip{gap:.5em;grid-template-columns:3rem 1fr auto}}
 @media print{header,aside,dialog,input,.watch{display:none}main,.layout{display:block;width:100%;margin:0}.cover,th{color:#222}h2{break-before:page}pre,blockquote,tr,.clip{break-inside:avoid}body{font-size:11pt}pre{color:black}.shelf{display:block}}
 @media(max-width:900px){aside{max-height:11em;overflow:auto}aside a{font-size:13px}}.clip a{overflow-wrap:anywhere}</style></head>
-<body style="--ink:#89402a"><header><a href="index.html">← 三册书架</a><b>Claude Code 常用命令</b><a href="#clips">视频 20</a><a href="01.epub" download>下载 EPUB</a><div id="meter"></div></header><main class="layout" id="top"><aside><h4>本册目录</h4><a href="#c1">第一章　同事有的选项，我怎么找不到</a><a href="#c2">第二章　先认账号，再认首页</a><a href="#c3">第三章　昨天的线索有三条</a><a href="#c4">第四章　那八元运费是怎么来的</a><a href="#c5">第五章　布局试验和导出测试同时开始</a><a href="#c6">结课练习　给下一班留一条可复现的路径</a><a href="#clips">抖音原片索引与搜索</a></aside><article><div class="cover" style="--ink:#89402a"><div class="tag">AI 编程实践　 /　VOL. 01</div><h1>Claude Code 常用命令</h1><p>在小店网站上完成第一次排查</p><footer>卷 01　 /　20 集　 /　19 分钟</footer></div><p>视频来源为抖音作者「有一个全栈的梦」的<a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/collection/7723561408578717747/1">《Claude Code 常用命令》</a>。本书依据各集简介和演示画面重新编写，补充案例、练习和核对方法。片中编号与数据用于教学。</p><p>你刚接手一家小店的网站。同事说新版本能把测试放到后台，店长却在等另一个答案——顾客买满一百元，为什么仍然收了八元运费？</p>
-<p>这本书把二十条短课串成一次值班。你可以一路跟着查，也可以先翻到手边的问题。练习中的目录、模型名和订单都是示例。用自己的练习仓库替换它们，终端里只输入代码框中的内容。需要打开对话的地方，等界面出现再输入引文。</p><section id="c1"><h2>第一章　同事有的选项，我怎么找不到</h2>
+<body style="--ink:#89402a"><header><a href="index.html">← 三册书架</a><b>Claude Code 常用命令</b><a href="#clips">视频 25</a><a href="01.epub" download>下载 EPUB</a><div id="meter"></div></header><main class="layout" id="top"><aside><h4>本册目录</h4><a href="#c1">第一章　同事有的选项，我怎么找不到</a><a href="#c2">第二章　先认账号，再认首页</a><a href="#c3">第三章　昨天的线索有三条</a><a href="#c4">第四章　那八元运费是怎么来的</a><a href="#c5">第五章　布局试验和导出测试同时开始</a><a href="#c6">第六章　第十八项为什么还没跑完</a><a href="#c7">第七章　把项目文档接进来</a><a href="#c8">结课练习　给下一班留一条可复现的路径</a><a href="#clips">抖音原片索引与搜索</a></aside><article><div class="cover" style="--ink:#89402a"><div class="tag">AI 编程实践　 /　VOL. 01</div><h1>Claude Code 常用命令</h1><p>在小店网站上完成第一次排查</p><footer>卷 01　 /　25 集　 /　24 分钟</footer></div><p>视频来源为抖音作者「有一个全栈的梦」的<a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/collection/7723561408578717747/1">《Claude Code 常用命令》</a>。本书依据各集简介和演示画面重新编写，补充案例、练习和核对方法。片中编号与数据用于教学。</p><p>你刚接手一家小店的网站。同事说新版本能把测试放到后台，店长却在等另一个答案——顾客买满一百元，为什么仍然收了八元运费？</p>
+<p>这本书把二十五条短课串成一次值班。你可以一路跟着查，也可以先翻到手边的问题。练习中的目录、模型名和订单都是示例。用自己的练习仓库替换它们，终端里只输入代码框中的内容。需要打开对话的地方，等界面出现再输入引文。</p><section id="c1"><h2>第一章　同事有的选项，我怎么找不到</h2>
 <h3>先把两个版本号写在一起</h3>
 <pre><code class="language-sh">claude --version
 claude --help
@@ -135,10 +135,89 @@ claude --help
 <blockquote>
 <p>工作目录 <strong><em>_，会话名或编号 </em></strong><em>。预期共 40 项，通过 <strong><em>_，失败 </em></strong></em>，跳过 <strong><em>_。首个失败用例 </em></strong><em>，复现命令 <strong><em>_，输出位置 </em></strong></em>。尚待决定 ____。</p>
 </blockquote>
-<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 18</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 19</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 20</a></div></section><section id="c6"><h2>结课练习　给下一班留一条可复现的路径</h2>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 18</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 19</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 20</a></div></section><section id="c6"><h2>第六章　第十八项为什么还没跑完</h2>
+<p>值班快结束时，导出测试只报了前十七项通过。你正打算再开一轮，才发现列表里已经有两条同名任务。先把手从回车键上移开。现在需要弄清三件事。测试跑到了哪一步？它在等文件，还是在等你回答？哪一份才该留下？</p>
+<h3>看最后几行，分清两种等待</h3>
+<p>在原项目里用 <code>claude agents</code> 找到目标会话。下面的编号沿用第 21 集的示例，练习时换成自己列表里的实际编号。</p>
+<pre><code class="language-sh">claude logs 7c5dcf5d
+</code></pre>
+<p>第 18 项叫「导出订单明细」。片中先出现等待下载，随后提示下载超时。记下用例名、检查时间和末尾原话，过一会儿用同一编号再查。若已经进入第 19 项，说明整轮测试仍在推进，别漏记第 18 项的失败。若末行一直没变，还得对照会话状态才能判断原因。</p>
+<p>第 22 集换了一种情况。任务在问「导出文件放在哪个目录？」日志能读到问题，要回复就回到原会话。</p>
+<pre><code class="language-sh">claude attach 7c5dcf5d
+</code></pre>
+<p>确认最新一条仍在询问路径，先核对工作目录、同名文件和可写范围。然后可以这样回答。</p>
+<blockquote>
+<p>请使用当前项目的 test-output 目录。若有同名文件，请先列出文件名，等我确认后再继续。</p>
+</blockquote>
+<p>片中第 18 项开始继续检查导出文件，说明这次答复已经送达。到交班时仍要看最终汇总，单凭「继续检查」还不能把它计入通过数。</p>
+<h3>两条同名任务，只停重复的那一条</h3>
+<p>第 23 集是独立情境。此前用来读日志的 <code>7c5dcf5d</code> 在这一集恰好代表重复任务，保留的是 <code>a1b2c3d4</code>。把两条任务的启动时间、目录、最后一行输出并排放好。如果还分不清谁在写哪份报告，先不要停止任何一条。</p>
+<p>确认重复项后，片中使用 <code>claude stop 7c5dcf5d</code>。这条命令会停止目标会话。重新打开列表，检查重复项已经停止，保留项仍在推进。再看 <code>test-output/</code> 内的文件及修改时间。已经写出的半份报告可能还在，别把它当成最后的验收结果。</p>
+<table>
+<thead>
+<tr>
+<th>看到的现象</th>
+<th>下一步</th>
+<th>需要留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等下载或报超时</td>
+<td>用 <code>logs</code> 复查同一编号</td>
+<td>用例名和两次输出</td>
+</tr>
+<tr>
+<td>询问保存位置</td>
+<td>用 <code>attach</code> 接回原会话</td>
+<td>实际路径和后续进度</td>
+</tr>
+<tr>
+<td>误开了第二份</td>
+<td>确认编号后才用 <code>stop</code></td>
+<td>两条会话各自的状态</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交班练习</strong>　看到「等待下载超时」，同事建议直接回复一个目录。你会先问什么？先查原会话是否真的在等你选目录。若只有超时记录，先检查下载是否发生、文件到达时间和测试预期位置。把观察到的事实与推测分开写。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989124062498057" title="怎么查后台输出？ · 00:56">▶ 21</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989207877307691" title="怎么接手后台任务？ · 00:55">▶ 22</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989293659278628" title="怎么停掉后台任务？ · 00:56">▶ 23</a></div></section><section id="c7"><h2>第七章　把项目文档接进来</h2>
+<p>你打算查一下订单明细应该导出哪些列。同事能直接问项目文档，你却找不到对应工具。Claude Code 可以用 MCP 连接外部服务，先在同一个项目目录里运行 <code>claude mcp list</code>，对照第 24 集的两行示例。</p>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>状态</th>
+<th>如何判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs</code></td>
+<td><code>Connected</code></td>
+<td>文档服务已经连通，下一步试读一篇自己有权查看的文档。</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td><code>Pending approval</code></td>
+<td>订单服务仍待批准。先核对配置来源和权限范围。只查文档时可以先用 docs。</td>
+</tr>
+</tbody>
+</table>
+<p>如果清单里根本没有 <code>docs</code>，先用 <code>pwd</code> 确认位置，再和同事核对服务名称及配置范围。换错目录时，重新添加可能留下第二份配置。若清单里已有同名服务且连通，却没有目标文档，先确认当前账户能否阅读那一篇。</p>
+<h3>远程地址、连接方式与本地名称</h3>
+<p>第 25 集把登记命令分成三段。以下地址仅演示格式，实际使用时请换成服务方提供并经你核对的 MCP 端点。</p>
+<pre><code class="language-sh">claude mcp add --transport http docs https://example.com/mcp
+</code></pre>
+<p><code>--transport http</code> 选择通信方式，<code>docs</code> 是将来在清单中查找的名称，最后一项才是服务端点。这里的 <code>http</code> 与后面的 <code>https://</code> 可以同时出现。不要把浏览器里某篇文档的阅读链接填到端点的位置。</p>
+<p>提示 <code>Added</code> 时，刚完成的是配置登记。根据服务要求完成授权，再查一次 <code>claude mcp list</code>。最后挑一篇已知内容的测试文档，用一个小问题验收。</p>
+<blockquote>
+<p>只读查询我有权查看的《订单导出测试说明》，给出必填列名和所在小节。找不到这份说明就说明原因，不推测列名。</p>
+</blockquote>
+<p>把回答和原文逐项对照。若能读到文档但列名对应旧版本，把文档修订日期和导出样本日期写进交班单。这样，下一班可以继续查版本差异，无需重复配置连接。更多参数见 <a href="https://code.claude.com/docs/en/mcp">Claude Code 的 MCP 接入说明</a>。</p>
+<div class="watch"><b>抖音回看</b><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989611243621675" title="工具连上了吗？ · 01:00">▶ 24</a><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989690953813263" title="怎么接入远程工具？ · 00:58">▶ 25</a></div></section><section id="c8"><h2>结课练习　给下一班留一条可复现的路径</h2>
 <p>在练习项目里新建一条「满百免邮」会话，要求只写验收计划。用 99、100、101 元三组样本检查它，关掉终端，再按名字恢复。分叉讨论优惠券口径。最后请另一人只看交班单，指出哪一条讨论能找到原始规则，哪一条仍需店长确认。</p>
 <p>自评时检查三项。能找回同一笔订单，能解释为什么刚好一百元最重要，能说清哪些文件从未改过。三项都有可查证据，这次排查就能交给下一班。</p>
-<p>本册用 Claude Code 2.1.358 的本机帮助核对主要写法。版本与安装渠道可能改变选项，可结合 <a href="https://code.claude.com/docs/en/cli-reference">Claude Code 命令行参考</a> 与本机帮助复核。</p></section><h2 id="clips">抖音原片索引</h2><input type="search" placeholder="搜索集号、标题或工具" aria-label="搜索视频"/><div class="clip"><b>01<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561751383526666" title="怎么查当前版本？ · 00:57">▶ 怎么查当前版本？</a></div><span>↗</span></div><div class="clip"><b>02<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561808312814882" title="怎么手动更新？ · 01:01">▶ 怎么手动更新？</a></div><span>↗</span></div><div class="clip"><b>03<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562165701020969" title="登录了吗？ · 00:56">▶ 登录了吗？</a></div><span>↗</span></div><div class="clip"><b>04<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562516164382003" title="怎么开始第一轮对话？ · 00:55">▶ 怎么开始第一轮对话？</a></div><span>↗</span></div><div class="clip"><b>05<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562934399454500" title="忘了命令怎么查？ · 00:55">▶ 忘了命令怎么查？</a></div><span>↗</span></div><div class="clip"><b>06<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936796828028198" title="装稳定版？ · 00:59">▶ 装稳定版？</a></div><span>↗</span></div><div class="clip"><b>07<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936925375106330" title="安装哪里出了问题？ · 00:54">▶ 安装哪里出了问题？</a></div><span>↗</span></div><div class="clip"><b>08<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937011333074212" title="新电脑怎么登录？ · 00:55">▶ 新电脑怎么登录？</a></div><span>↗</span></div><div class="clip"><b>09<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937113774787894" title="怎么退出账号？ · 00:58">▶ 怎么退出账号？</a></div><span>↗</span></div><div class="clip"><b>10<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937190719376667" title="怎样只问一句就拿到答案？ · 00:57">▶ 怎样只问一句就拿到答案？</a></div><span>↗</span></div><div class="clip"><b>11<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359627583917312" title="昨天的工作怎么接着做？ · 00:57">▶ 昨天的工作怎么接着做？</a></div><span>↗</span></div><div class="clip"><b>12<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359725994741027" title="怎么指定要恢复的会话？ · 00:54">▶ 怎么指定要恢复的会话？</a></div><span>↗</span></div><div class="clip"><b>13<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359826805001513" title="怎么给新会话起名字？ · 00:57">▶ 怎么给新会话起名字？</a></div><span>↗</span></div><div class="clip"><b>14<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359937719110952" title="怎么分开试方案？ · 00:57">▶ 怎么分开试方案？</a></div><span>↗</span></div><div class="clip"><b>15<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724360080296135978" title="先做计划？ · 00:59">▶ 先做计划？</a></div><span>↗</span></div><div class="clip"><b>16<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708396003265811" title="怎么选模型？ · 00:58">▶ 怎么选模型？</a></div><span>↗</span></div><div class="clip"><b>17<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708558188645647" title="怎么加相邻目录？ · 01:01">▶ 怎么加相邻目录？</a></div><span>↗</span></div><div class="clip"><b>18<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 怎么单独试一版新布局？</a></div><span>↗</span></div><div class="clip"><b>19<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 长任务怎么放到后台跑？</a></div><span>↗</span></div><div class="clip"><b>20<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 几个后台任务怎么分清？</a></div><span>↗</span></div><p>本版更新于 2026-12-29　·　<a href="#top">返回开头 ↑</a></p></article></main><script>
+<p>本册用 Claude Code 2.1.358 的本机帮助核对主要写法。版本与安装渠道可能改变选项，可结合 <a href="https://code.claude.com/docs/en/cli-reference">Claude Code 命令行参考</a> 与本机帮助复核。</p></section><h2 id="clips">抖音原片索引</h2><input type="search" placeholder="搜索集号、标题或工具" aria-label="搜索视频"/><div class="clip"><b>01<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561751383526666" title="怎么查当前版本？ · 00:57">▶ 怎么查当前版本？</a></div><span>↗</span></div><div class="clip"><b>02<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723561808312814882" title="怎么手动更新？ · 01:01">▶ 怎么手动更新？</a></div><span>↗</span></div><div class="clip"><b>03<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562165701020969" title="登录了吗？ · 00:56">▶ 登录了吗？</a></div><span>↗</span></div><div class="clip"><b>04<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562516164382003" title="怎么开始第一轮对话？ · 00:55">▶ 怎么开始第一轮对话？</a></div><span>↗</span></div><div class="clip"><b>05<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723562934399454500" title="忘了命令怎么查？ · 00:55">▶ 忘了命令怎么查？</a></div><span>↗</span></div><div class="clip"><b>06<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936796828028198" title="装稳定版？ · 00:59">▶ 装稳定版？</a></div><span>↗</span></div><div class="clip"><b>07<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723936925375106330" title="安装哪里出了问题？ · 00:54">▶ 安装哪里出了问题？</a></div><span>↗</span></div><div class="clip"><b>08<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937011333074212" title="新电脑怎么登录？ · 00:55">▶ 新电脑怎么登录？</a></div><span>↗</span></div><div class="clip"><b>09<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937113774787894" title="怎么退出账号？ · 00:58">▶ 怎么退出账号？</a></div><span>↗</span></div><div class="clip"><b>10<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7723937190719376667" title="怎样只问一句就拿到答案？ · 00:57">▶ 怎样只问一句就拿到答案？</a></div><span>↗</span></div><div class="clip"><b>11<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359627583917312" title="昨天的工作怎么接着做？ · 00:57">▶ 昨天的工作怎么接着做？</a></div><span>↗</span></div><div class="clip"><b>12<br/>00:54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359725994741027" title="怎么指定要恢复的会话？ · 00:54">▶ 怎么指定要恢复的会话？</a></div><span>↗</span></div><div class="clip"><b>13<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359826805001513" title="怎么给新会话起名字？ · 00:57">▶ 怎么给新会话起名字？</a></div><span>↗</span></div><div class="clip"><b>14<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724359937719110952" title="怎么分开试方案？ · 00:57">▶ 怎么分开试方案？</a></div><span>↗</span></div><div class="clip"><b>15<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724360080296135978" title="先做计划？ · 00:59">▶ 先做计划？</a></div><span>↗</span></div><div class="clip"><b>16<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708396003265811" title="怎么选模型？ · 00:58">▶ 怎么选模型？</a></div><span>↗</span></div><div class="clip"><b>17<br/>01:01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708558188645647" title="怎么加相邻目录？ · 01:01">▶ 怎么加相邻目录？</a></div><span>↗</span></div><div class="clip"><b>18<br/>00:59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724708659569102118" title="怎么单独试一版新布局？ · 00:59">▶ 怎么单独试一版新布局？</a></div><span>↗</span></div><div class="clip"><b>19<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709219403926819" title="长任务怎么放到后台跑？ · 00:56">▶ 长任务怎么放到后台跑？</a></div><span>↗</span></div><div class="clip"><b>20<br/>00:57</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724709318372642075" title="几个后台任务怎么分清？ · 00:57">▶ 几个后台任务怎么分清？</a></div><span>↗</span></div><div class="clip"><b>21<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989124062498057" title="怎么查后台输出？ · 00:56">▶ 怎么查后台输出？</a></div><span>↗</span></div><div class="clip"><b>22<br/>00:55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989207877307691" title="怎么接手后台任务？ · 00:55">▶ 怎么接手后台任务？</a></div><span>↗</span></div><div class="clip"><b>23<br/>00:56</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989293659278628" title="怎么停掉后台任务？ · 00:56">▶ 怎么停掉后台任务？</a></div><span>↗</span></div><div class="clip"><b>24<br/>01:00</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989611243621675" title="工具连上了吗？ · 01:00">▶ 工具连上了吗？</a></div><span>↗</span></div><div class="clip"><b>25<br/>00:58</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/7724989690953813263" title="怎么接入远程工具？ · 00:58">▶ 怎么接入远程工具？</a></div><span>↗</span></div><p>本版更新于 2026-12-30　·　<a href="#top">返回开头 ↑</a></p></article></main><script>
 const q=document.querySelector('input');
 if(q)q.oninput=()=>{for(const x of document.querySelectorAll('.clip'))x.style.display=x.textContent.toLowerCase().includes(q.value.trim().toLowerCase())?'grid':'none'};
 onscroll=()=>document.querySelector('#meter').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
