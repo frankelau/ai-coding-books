@@ -1,10 +1,10 @@
 # AI 编程实践三册
 
-[打开在线书架](https://frankelau.github.io/ai-coding-books/) · 142 集学习资料 · 2026-12-30 更新
+[打开在线书架](https://frankelau.github.io/ai-coding-books/) · 147 集学习资料 · 2027-01-01 更新
 
 | 书名 | 在线阅读 | 电子书 | GitHub 正文 |
 | --- | --- | --- | --- |
-| Claude Code 常用命令 · 25 集 | [阅读](https://frankelau.github.io/ai-coding-books/01.html) | [下载 EPUB](https://frankelau.github.io/ai-coding-books/01.epub) | [Markdown](notes-01.md) |
+| Claude Code 常用命令 · 30 集 | [阅读](https://frankelau.github.io/ai-coding-books/01.html) | [下载 EPUB](https://frankelau.github.io/ai-coding-books/01.epub) | [Markdown](notes-01.md) |
 | Codex 日常场景实战 · 22 集 | [阅读](https://frankelau.github.io/ai-coding-books/02.html) | [下载 EPUB](https://frankelau.github.io/ai-coding-books/02.epub) | [Markdown](notes-02.md) |
 | Codex 工具介绍 · 95 集 | [阅读](https://frankelau.github.io/ai-coding-books/03.html) | [下载 EPUB](https://frankelau.github.io/ai-coding-books/03.epub) | [Markdown](notes-03.md) |
 
